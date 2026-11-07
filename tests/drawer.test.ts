@@ -1,0 +1,33 @@
+import { mount } from '@vue/test-utils';
+import { describe, expect, it } from 'vitest';
+
+import UDrawer from '../src/UDrawer.vue';
+
+const options = { global: { stubs: { teleport: true } } };
+
+describe('UDrawer', () => {
+  it('打开时渲染标题、方向与尺寸', () => {
+    const wrapper = mount(UDrawer, {
+      ...options,
+      props: { open: true, title: '应用详情', side: 'left', size: 'lg' },
+      slots: { default: '内容', footer: '操作' },
+    });
+    expect(wrapper.find('[role="dialog"]').classes()).toContain('u-drawer__panel--lg');
+    expect(wrapper.find('.u-drawer').classes()).toContain('u-drawer--left');
+    expect(wrapper.find('.u-drawer__title').text()).toBe('应用详情');
+    expect(wrapper.find('.u-drawer__footer').text()).toBe('操作');
+  });
+
+  it('遮罩与 Esc 请求关闭', async () => {
+    const wrapper = mount(UDrawer, { ...options, props: { open: true, title: '标题' } });
+    await wrapper.find('.u-drawer').trigger('mousedown');
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    await wrapper.vm.$nextTick();
+    expect(wrapper.emitted('update:open')).toEqual([[false], [false]]);
+  });
+
+  it('关闭时不渲染', () => {
+    const wrapper = mount(UDrawer, { ...options, props: { open: false, title: '标题' } });
+    expect(wrapper.find('[role="dialog"]').exists()).toBe(false);
+  });
+});

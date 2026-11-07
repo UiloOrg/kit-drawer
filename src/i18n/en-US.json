@@ -1,0 +1,18 @@
+{
+  "meta.title": "Drawer",
+  "meta.description": "Side panel for details and secondary tasks with direction, size and keyboard dismissal.",
+  "props.open": "Whether the drawer is open.",
+  "props.title": "Drawer title.",
+  "props.label": "Accessible name when no title is provided.",
+  "props.side": "Side the drawer slides in from.",
+  "props.size": "Panel width.",
+  "props.closeOnBackdrop": "Close when the backdrop is clicked.",
+  "props.closeOnEscape": "Close on Escape.",
+  "events.update:open": "Requested open state change.",
+  "events.close": "Emitted when the drawer closes.",
+  "slots.header": "Custom header.",
+  "slots.default": "Body content.",
+  "slots.footer": "Footer actions.",
+  "examples.BasicDemo": "Basic usage",
+  "props.appendTo": "Mount target; defaults to the global overlay container."
+}

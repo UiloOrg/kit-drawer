@@ -1,0 +1,78 @@
+# UDrawer 抽屉
+
+> 自动生成，请修改 `src/*.types.ts` 的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
+
+从侧边滑出的面板，适合详情与次要任务，支持方向、尺寸与键盘关闭。
+
+- 分类：浮层
+- 起始版本：0.1.0
+- 文档：[drawer](../../../docs/components/drawer.md)
+
+## 安装
+
+```bash
+pnpm add @uilo/kit-drawer
+```
+
+按需引入样式：
+
+```ts
+import '@uilo/kit-drawer/style.css';
+```
+
+## 使用
+
+```vue
+<script setup lang="ts">
+import { UButton } from '@uilo/kit-button';
+import { ref } from 'vue';
+
+import { UDrawer } from '@uilo/kit-drawer';
+
+const open = ref(false);
+</script>
+
+<template>
+  <UButton @click="open = true">查看详情</UButton>
+  <UDrawer v-model:open="open" title="应用详情" label="应用详情" size="sm">
+    <p>版本 0.1.0，已安装于当前用户目录。</p>
+    <template #footer>
+      <UButton size="sm" @click="open = false">关闭</UButton>
+    </template>
+  </UDrawer>
+</template>
+```
+
+## API
+
+### 属性
+
+| 属性               | 类型            | 默认值   | 说明                                  |
+| ------------------ | --------------- | -------- | ------------------------------------- |
+| `appendTo?`        | `OverlayTarget` | `—`      | 挂载位置；默认使用全局 overlay 容器。 |
+| `open`             | `boolean`       | `—`      | 是否打开。                            |
+| `title?`           | `string`        | `—`      | 标题。                                |
+| `label?`           | `string`        | `—`      | 无标题时的无障碍名称。                |
+| `side?`            | `'left'         | 'right'` | `'right'`                             | 出现方向。 |
+| `size?`            | `'sm'           | 'md'     | 'lg'`                                 | `'md'`     | 尺寸。 |
+| `closeOnBackdrop?` | `boolean`       | `true`   | 点击遮罩关闭。                        |
+| `closeOnEscape?`   | `boolean`       | `true`   | 按 Esc 关闭。                         |
+
+### 事件
+
+| 事件          | 参数              | 说明               |
+| ------------- | ----------------- | ------------------ |
+| `update:open` | `[open: boolean]` | 请求切换打开状态。 |
+| `close`       | `[]`              | 关闭。             |
+
+### 插槽
+
+| 插槽      | 说明             |
+| --------- | ---------------- |
+| `header`  | 头部自定义内容。 |
+| `default` | 主体内容。       |
+| `footer`  | 底部操作。       |
+
+## 示例
+
+- `BasicDemo.vue`：基础用法
