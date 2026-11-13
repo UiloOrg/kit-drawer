@@ -46,31 +46,31 @@ const open = ref(false);
 
 ### Props
 
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `appendTo?` | `OverlayTarget` | `—` | Mount target; defaults to the global overlay container. |
-| `open` | `boolean` | `—` | Whether the drawer is open. |
-| `title?` | `string` | `—` | Drawer title. |
-| `label?` | `string` | `—` | Accessible name when no title is provided. |
-| `side?` | `'left' | 'right'` | `'right'` | Side the drawer slides in from. |
-| `size?` | `'sm' | 'md' | 'lg'` | `'md'` | Panel width. |
-| `closeOnBackdrop?` | `boolean` | `true` | Close when the backdrop is clicked. |
-| `closeOnEscape?` | `boolean` | `true` | Close on Escape. |
+| Prop               | Type            | Default  | Description                                             |
+| ------------------ | --------------- | -------- | ------------------------------------------------------- |
+| `appendTo?`        | `OverlayTarget` | `—`      | Mount target; defaults to the global overlay container. |
+| `open`             | `boolean`       | `—`      | Whether the drawer is open.                             |
+| `title?`           | `string`        | `—`      | Drawer title.                                           |
+| `label?`           | `string`        | `—`      | Accessible name when no title is provided.              |
+| `side?`            | `'left'         | 'right'` | `'right'`                                               | Side the drawer slides in from. |
+| `size?`            | `'sm'           | 'md'     | 'lg'`                                                   | `'md'`                          | Panel width. |
+| `closeOnBackdrop?` | `boolean`       | `true`   | Close when the backdrop is clicked.                     |
+| `closeOnEscape?`   | `boolean`       | `true`   | Close on Escape.                                        |
 
 ### Events
 
-| Event | Payload | Description |
-| --- | --- | --- |
-| `update:open` | `[open: boolean]` | Requested open state change. |
-| `close` | `[]` | Emitted when the drawer closes. |
+| Event         | Payload           | Description                     |
+| ------------- | ----------------- | ------------------------------- |
+| `update:open` | `[open: boolean]` | Requested open state change.    |
+| `close`       | `[]`              | Emitted when the drawer closes. |
 
 ### Slots
 
-| Slot | Description |
-| --- | --- |
-| `header` | Custom header. |
-| `default` | Body content. |
-| `footer` | Footer actions. |
+| Slot      | Description     |
+| --------- | --------------- |
+| `header`  | Custom header.  |
+| `default` | Body content.   |
+| `footer`  | Footer actions. |
 
 ## Examples
 

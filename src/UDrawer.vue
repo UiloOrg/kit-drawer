@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { useId } from '@uilo/kit-use-id';
 import { useComponentSize } from '@uilo/kit-config';
 import { resolveOverlayContainer } from '@uilo/kit-overlay';
+import { useId } from '@uilo/kit-use-id';
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue';
 
 import type { Emits, Props, Slots } from './drawer.types';
@@ -207,9 +207,9 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown));
   }
 }
 
-@media (max-width: 480px) {
+@media (width <= 480px) {
   .u-drawer__panel {
-    width: 100% !important;
+    width: 100%;
     padding: var(--uilo-space-4);
   }
 }
