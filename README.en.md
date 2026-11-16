@@ -6,17 +6,12 @@ Side panel for details and secondary tasks with direction, size and keyboard dis
 
 - Category：Overlay
 - Since：0.1.0
+- Repository：[UiloOrg/kit-drawer](https://github.com/UiloOrg/kit-drawer)
 
 ## Install
 
 ```bash
 pnpm add @uilo/kit-drawer
-```
-
-Import styles：
-
-```ts
-import '@uilo/kit-drawer/style.css';
 ```
 
 ## Usage
@@ -42,20 +37,25 @@ const open = ref(false);
 </template>
 ```
 
+## Examples
+
+- `BasicDemo.en-US.vue`: Basic usage
+
 ## API
 
 ### Props
 
-| Prop               | Type            | Default  | Description                                             |
-| ------------------ | --------------- | -------- | ------------------------------------------------------- |
-| `appendTo?`        | `OverlayTarget` | `—`      | Mount target; defaults to the global overlay container. |
-| `open`             | `boolean`       | `—`      | Whether the drawer is open.                             |
-| `title?`           | `string`        | `—`      | Drawer title.                                           |
-| `label?`           | `string`        | `—`      | Accessible name when no title is provided.              |
-| `side?`            | `'left'         | 'right'` | `'right'`                                               | Side the drawer slides in from. |
-| `size?`            | `'sm'           | 'md'     | 'lg'`                                                   | `'md'`                          | Panel width. |
-| `closeOnBackdrop?` | `boolean`       | `true`   | Close when the backdrop is clicked.                     |
-| `closeOnEscape?`   | `boolean`       | `true`   | Close on Escape.                                        |
+| Prop               | Type            | Default  | Description                                                       |
+| ------------------ | --------------- | -------- | ----------------------------------------------------------------- |
+| `appendTo?`        | `OverlayTarget` | `—`      | Mount target; defaults to the global overlay container.           |
+| `inline?`          | `boolean`       | `false`  | Render inline in the document flow for docs or embedded previews. |
+| `open`             | `boolean`       | `—`      | Whether the drawer is open.                                       |
+| `title?`           | `string`        | `—`      | Drawer title.                                                     |
+| `label?`           | `string`        | `—`      | Accessible name when no title is provided.                        |
+| `side?`            | `'left'         | 'right'` | `'right'`                                                         | Side the drawer slides in from. |
+| `size?`            | `'sm'           | 'md'     | 'lg'`                                                             | `'md'`                          | Panel width. |
+| `closeOnBackdrop?` | `boolean`       | `true`   | Close when the backdrop is clicked.                               |
+| `closeOnEscape?`   | `boolean`       | `true`   | Close on Escape.                                                  |
 
 ### Events
 
@@ -71,7 +71,3 @@ const open = ref(false);
 | `header`  | Custom header.  |
 | `default` | Body content.   |
 | `footer`  | Footer actions. |
-
-## Examples
-
-- `BasicDemo.en-US.vue`: Basic usage
