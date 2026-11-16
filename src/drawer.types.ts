@@ -1,66 +1,77 @@
 import type { OverlayTarget } from '@uilo/kit-overlay';
 
-/** 抽屉属性。
- * @en Drawer props. */
+/** 抽屉属性。 */
 export interface Props {
+  /** 是否打开。 */
+  open: boolean;
   /** 挂载位置；默认使用全局 overlay 容器。 */
   appendTo?: OverlayTarget;
-  /** 是否打开。
-   * @en Whether the drawer is open. */
-  open: boolean;
-  /** 标题。
-   * @en Drawer title. */
+  /** 标题。 */
   title?: string;
-  /** 无标题时的无障碍名称。
-   * @en Accessible name when no title is provided. */
+  /** 无标题时的无障碍名称。 */
   label?: string;
   /**
    * 出现方向。
    * @default 'right'
-   * @en Side the drawer slides in from.
    */
   side?: 'left' | 'right';
   /**
    * 尺寸。
    * @default 'md'
-   * @en Panel width.
    */
   size?: 'sm' | 'md' | 'lg';
   /**
    * 点击遮罩关闭。
    * @default true
-   * @en Close when the backdrop is clicked.
    */
   closeOnBackdrop?: boolean;
   /**
    * 按 Esc 关闭。
    * @default true
-   * @en Close on Escape.
    */
   closeOnEscape?: boolean;
+  /**
+   * 是否显示关闭按钮。
+   * @default true
+   */
+  closable?: boolean;
+  /**
+   * 打开时锁定页面滚动。
+   * @default true
+   */
+  lockScroll?: boolean;
+  /**
+   * 焦点限制在抽屉内。
+   * @default true
+   */
+  trapFocus?: boolean;
+  /**
+   * 关闭前拦截；返回 false 阻止关闭。
+   */
+  beforeClose?: () => boolean | Promise<boolean>;
+  /**
+   * 内联渲染在文档流中，用于文档或嵌入式预览。
+   * @default false
+   */
+  inline?: boolean;
 }
 
-/** 抽屉事件。
- * @en Drawer events. */
+/** 抽屉事件。 */
 export interface Emits {
-  /** 请求切换打开状态。
-   * @en Requested open state change. */
+  /** 请求切换打开状态。 */
   'update:open': [open: boolean];
-  /** 关闭。
-   * @en Emitted when the drawer closes. */
+  /** 请求关闭。 */
   close: [];
+  /** 离场动画结束。 */
+  closed: [];
 }
 
-/** 抽屉插槽。
- * @en Drawer slots. */
+/** 抽屉插槽。 */
 export interface Slots {
-  /** 头部自定义内容。
-   * @en Custom header. */
+  /** 头部自定义内容。 */
   header: () => unknown;
-  /** 主体内容。
-   * @en Body content. */
+  /** 主体内容。 */
   default: () => unknown;
-  /** 底部操作。
-   * @en Footer actions. */
+  /** 底部操作。 */
   footer: () => unknown;
 }
