@@ -40,34 +40,71 @@ const open = ref(false);
 ## Examples
 
 - `BasicDemo.en-US.vue`: Basic usage
+- `FeaturesDemo.en-US.vue`: Drawer content
+- `SubComponentsDemo.en-US.vue`: Inner popup config
 
 ## API
 
 ### Props
 
-| Prop               | Type            | Default  | Description                                                       |
-| ------------------ | --------------- | -------- | ----------------------------------------------------------------- |
-| `appendTo?`        | `OverlayTarget` | `—`      | Mount target; defaults to the global overlay container.           |
-| `inline?`          | `boolean`       | `false`  | Render inline in the document flow for docs or embedded previews. |
-| `open`             | `boolean`       | `—`      | Whether the drawer is open.                                       |
-| `title?`           | `string`        | `—`      | Drawer title.                                                     |
-| `label?`           | `string`        | `—`      | Accessible name when no title is provided.                        |
-| `side?`            | `'left'         | 'right'` | `'right'`                                                         | Side the drawer slides in from. |
-| `size?`            | `'sm'           | 'md'     | 'lg'`                                                             | `'md'`                          | Panel width. |
-| `closeOnBackdrop?` | `boolean`       | `true`   | Close when the backdrop is clicked.                               |
-| `closeOnEscape?`   | `boolean`       | `true`   | Close on Escape.                                                  |
+| Prop               | Type            | Default           | Description                                              |
+| ------------------ | --------------- | ----------------- | -------------------------------------------------------- |
+| `open`             | `boolean`       | `—`               | Whether the drawer is open.                              |
+| `appendTo?`        | `OverlayTarget` | `—`               | Mount target; defaults to the global overlay container.  |
+| `title?`           | `string`        | `—`               | Drawer title.                                            |
+| `label?`           | `string`        | `—`               | Accessible name when no title is provided.               |
+| `side?`            | `'left'         | 'right'`          | `'right'`                                                | Side the drawer slides in from.                  |
+| `size?`            | `'sm'           | 'md'              | 'lg'`                                                    | `'md'`                                           | Panel width. |
+| `closeOnBackdrop?` | `boolean`       | `true`            | Close when the backdrop is clicked.                      |
+| `closeOnEscape?`   | `boolean`       | `true`            | Close on Escape.                                         |
+| `closable?`        | `boolean`       | `true`            | Show the close button in the header.                     |
+| `lockScroll?`      | `boolean`       | `true`            | Lock page scroll while open.                             |
+| `trapFocus?`       | `boolean`       | `true`            | Trap focus inside the drawer.                            |
+| `beforeClose?`     | `() => boolean  | Promise<boolean>` | `—`                                                      | Intercept closing; return false to keep it open. |
+| `inline?`          | `boolean`       | `false`           | Render inline in the document flow for docs or previews. |
+| `subComponents?`   | `SubComponents` | `—`               | —                                                        |
 
 ### Events
 
-| Event         | Payload           | Description                     |
-| ------------- | ----------------- | ------------------------------- |
-| `update:open` | `[open: boolean]` | Requested open state change.    |
-| `close`       | `[]`              | Emitted when the drawer closes. |
+| Event         | Payload           | Description                         |
+| ------------- | ----------------- | ----------------------------------- |
+| `update:open` | `[open: boolean]` | Requested open state change.        |
+| `close`       | `[]`              | Emitted when the drawer closes.     |
+| `closed`      | `[]`              | Emitted after the leave transition. |
 
 ### Slots
 
-| Slot      | Description     |
-| --------- | --------------- |
-| `header`  | Custom header.  |
-| `default` | Body content.   |
-| `footer`  | Footer actions. |
+| Slot      | Payload | Description     |
+| --------- | ------- | --------------- |
+| `header`  | —       | Custom header.  |
+| `default` | —       | Body content.   |
+| `footer`  | —       | Footer actions. |
+
+### Type definitions
+
+#### `SubComponents`
+
+内部组件配置。
+
+| Field    | Type              | Default | Description |
+| -------- | ----------------- | ------- | ----------- |
+| `popup?` | `DrawerPopupPart` | `—`     | 内部弹层。  |
+
+#### `DrawerPopupPart`
+
+内部弹层配置。
+
+| Field     | Type                        | Default | Description  |
+| --------- | --------------------------- | ------- | ------------ |
+| `props?`  | `Partial<PopupProps>`       | `—`     | 弹层 props。 |
+| `events?` | `EventHandlers<PopupEmits>` | `—`     | 弹层事件。   |
+
+#### `EventHandlers`
+
+内部组件事件处理器映射。
+
+```ts
+{
+  [K in keyof E]?: (...args: E[K] extends unknown[] ? E[K] : never) => void;
+}
+```

@@ -20,7 +20,7 @@ describe('UDrawer', () => {
 
   it('遮罩与 Esc 请求关闭', async () => {
     const wrapper = mount(UDrawer, { ...options, props: { open: true, title: '标题' } });
-    await wrapper.find('.u-popup__mask').trigger('click');
+    await wrapper.find('.u-mask').trigger('click');
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
     await wrapper.vm.$nextTick();
     expect(wrapper.emitted('update:open')).toEqual([[false], [false]]);
@@ -38,5 +38,24 @@ describe('inline 预览', () => {
     expect(wrapper.find('.u-popup.is-inline').exists()).toBe(true);
     expect(document.body.querySelector('.u-drawer')).toBeNull();
     wrapper.unmount();
+  });
+});
+
+describe('UDrawer subComponents API', () => {
+  it('配置内部 popup 并暴露实例', () => {
+    const wrapper = mount(UDrawer, {
+      global: { stubs: { teleport: true } },
+      props: {
+        open: true,
+        title: '标题',
+        subComponents: { popup: { props: { panelClass: 'custom-drawer-panel' } } },
+      },
+    });
+    const panel = wrapper.find('.u-popup__panel').element as HTMLElement;
+    expect(panel.classList.contains('custom-drawer-panel')).toBe(true);
+    const exposed = wrapper.vm as unknown as {
+      subComponents: { popup: { requestClose: () => void } | null };
+    };
+    expect(exposed.subComponents.popup).toBeTruthy();
   });
 });

@@ -20,5 +20,8 @@
   "props.trapFocus": "Trap focus inside the drawer.",
   "props.beforeClose": "Intercept closing; return false to keep it open.",
   "props.inline": "Render inline in the document flow for docs or previews.",
-  "events.closed": "Emitted after the leave transition."
+  "events.closed": "Emitted after the leave transition.",
+  "examples.FeaturesDemo": "Drawer content",
+  "examples.SubComponentsDemo": "Inner popup config",
+  "props.subComponents": "Subcomponent configuration."
 }
