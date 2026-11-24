@@ -1,3 +1,5 @@
+import { UiloConfigProvider } from '@uilo/kit-config';
+import { h } from 'vue';
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
 
@@ -57,5 +59,14 @@ describe('UDrawer subComponents API', () => {
       subComponents: { popup: { requestClose: () => void } | null };
     };
     expect(exposed.subComponents.popup).toBeTruthy();
+  });
+
+  it('未显式传 size 时跟随全局配置', () => {
+    const wrapper = mount(UiloConfigProvider, {
+      ...options,
+      props: { config: { size: 'lg' } },
+      slots: { default: () => h(UDrawer, { open: true }) },
+    });
+    expect(wrapper.find('.u-drawer__panel--lg').exists()).toBe(true);
   });
 });

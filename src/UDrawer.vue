@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useUiloLocale } from '@uilo/kit-config';
+import { useComponentSize, useUiloLocale } from '@uilo/kit-config';
 import { UPopup, type PopupExpose, type PopupProps } from '@uilo/kit-popup';
 import { useId } from '@uilo/kit-use-id';
 import { computed, ref } from 'vue';
@@ -12,7 +12,6 @@ const props = withDefaults(defineProps<Props>(), {
   title: '',
   label: '',
   side: 'right',
-  size: 'md',
   closeOnBackdrop: true,
   closeOnEscape: true,
   closable: true,
@@ -23,10 +22,11 @@ const props = withDefaults(defineProps<Props>(), {
 });
 const emit = defineEmits<Emits>();
 const { locale } = useUiloLocale();
+const size = useComponentSize(props, ['sm', 'md', 'lg']);
 defineSlots<Slots>();
 
 const WIDTH = { sm: '320px', md: '420px', lg: '560px' } as const;
-const width = computed(() => WIDTH[props.size ?? 'md']);
+const width = computed(() => WIDTH[size.value]);
 const titleId = useId('u-drawer-title');
 
 const popupRef = ref<PopupExpose | null>(null);
@@ -60,7 +60,7 @@ const popupProps = computed<PopupProps>(() => {
   ]);
   return {
     ...merged,
-    panelClass: ['u-drawer u-drawer__panel', `u-drawer__panel--${props.size ?? 'md'}`, panelClass]
+    panelClass: ['u-drawer u-drawer__panel', `u-drawer__panel--${size.value}`, panelClass]
       .filter(Boolean)
       .join(' '),
   };
