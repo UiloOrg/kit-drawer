@@ -5,7 +5,7 @@
   "props.title": "Drawer title.",
   "props.label": "Accessible name when no title is provided.",
   "props.side": "Side the drawer slides in from.",
-  "props.size": "Panel width.",
+  "props.size": "Panel size; falls back to the global config, then md.",
   "props.closeOnBackdrop": "Close when the backdrop is clicked.",
   "props.closeOnEscape": "Close on Escape.",
   "events.update:open": "Requested open state change.",
