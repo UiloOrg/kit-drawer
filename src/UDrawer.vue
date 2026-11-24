@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { useComponentSize, useUiloLocale } from '@uilo/kit-config';
 import { UPopup, type PopupExpose, type PopupProps } from '@uilo/kit-popup';
+import { mergeSubEvents, mergeSubProps } from '@uilo/kit-sub-components';
 import { useId } from '@uilo/kit-use-id';
 import { computed, ref } from 'vue';
 
-import { mergeSubEvents, mergeSubProps } from './sub-components';
+import { internals } from './internals';
 
 import type { Emits, Props, Slots } from './drawer.types';
 
@@ -48,16 +49,7 @@ const popupProps = computed<PopupProps>(() => {
     label: props.label,
     labelledby: props.title ? titleId : undefined,
   };
-  const merged = mergeSubProps(rest, own, [
-    'open',
-    'appendTo',
-    'position',
-    'width',
-    'inline',
-    'label',
-    'labelledby',
-    'beforeClose',
-  ]);
+  const merged = mergeSubProps(rest, own, internals.popup.protectedProps);
   return {
     ...merged,
     panelClass: ['u-drawer u-drawer__panel', `u-drawer__panel--${size.value}`, panelClass]
