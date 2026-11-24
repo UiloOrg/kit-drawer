@@ -5,8 +5,6 @@ import { mergeSubEvents, mergeSubProps } from '@uilo/kit-sub-components';
 import { useId } from '@uilo/kit-use-id';
 import { computed, ref } from 'vue';
 
-import { internals } from './internals';
-
 import type { Emits, Props, Slots } from './drawer.types';
 
 const props = withDefaults(defineProps<Props>(), {
@@ -49,7 +47,7 @@ const popupProps = computed<PopupProps>(() => {
     label: props.label,
     labelledby: props.title ? titleId : undefined,
   };
-  const merged = mergeSubProps(rest, own, internals.popup.protectedProps);
+  const merged = mergeSubProps(rest, own);
   return {
     ...merged,
     panelClass: ['u-drawer u-drawer__panel', `u-drawer__panel--${size.value}`, panelClass]
