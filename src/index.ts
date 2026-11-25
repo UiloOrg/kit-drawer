@@ -6,4 +6,4 @@ export type {
   Props as DrawerProps,
   Slots as DrawerSlots,
   SubComponents as DrawerSubComponents,
-} from './drawer.types';
+} from './UDrawer.vue';

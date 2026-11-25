@@ -2,7 +2,7 @@
 
 [English](https://github.com/UiloOrg/kit-drawer/blob/main/README.md) | 简体中文
 
-> 自动生成，请修改 `src/*.types.ts`（或组件 `<script>` 块）的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
+> 自动生成，请修改组件 `<script>` 块的 TSDoc、`src/i18n/*.json` 文案或 `package.json` 的 `uilo` 后运行 `pnpm docs:gen`。
 
 从侧边滑出的面板，适合详情与次要任务，支持方向、尺寸与键盘关闭。
 

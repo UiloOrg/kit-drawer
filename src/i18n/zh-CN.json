@@ -1,4 +1,6 @@
 {
+  "meta.title": "抽屉",
+  "meta.description": "从侧边滑出的面板，适合详情与次要任务，支持方向、尺寸与键盘关闭。",
   "examples.FeaturesDemo": "抽屉内容",
   "examples.SubComponentsDemo": "抽屉内部配置"
 }
