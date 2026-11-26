@@ -16,6 +16,12 @@ export interface SubComponents {
   popup?: DrawerPopupPart;
 }
 
+/** 抽屉方向。 */
+export type DrawerSide = 'left' | 'right' | 'top' | 'bottom';
+
+/** 抽屉尺寸档位。 */
+export type DrawerSizePreset = 'sm' | 'md' | 'lg';
+
 /** 抽屉属性。 */
 export interface Props {
   /** 是否打开。 */
@@ -30,12 +36,22 @@ export interface Props {
    * 出现方向。
    * @default 'right'
    */
-  side?: 'left' | 'right';
+  side?: DrawerSide;
   /**
-   * 尺寸档位；未传入时跟随全局配置，未配置回退 md。
+   * 面板尺寸：档位或任意 CSS 长度，数字按像素处理；左右方向控制宽度，上下方向控制高度。未传入时跟随全局配置，未配置回退 md。
    * @default 'md'
    */
-  size?: 'sm' | 'md' | 'lg';
+  size?: DrawerSizePreset | number | string;
+  /**
+   * 是否渲染遮罩。
+   * @default true
+   */
+  modal?: boolean;
+  /**
+   * 是否显示头部（标题、自定义头部与关闭按钮）。
+   * @default true
+   */
+  withHeader?: boolean;
   /**
    * 点击遮罩关闭。
    * @default true
@@ -66,6 +82,10 @@ export interface Props {
    */
   beforeClose?: () => boolean | Promise<boolean>;
   /**
+   * 根层 z-index；默认使用模态层。
+   */
+  zIndex?: number | string;
+  /**
    * 内联渲染在文档流中，用于文档或嵌入式预览。
    * @default false
    */
@@ -78,6 +98,10 @@ export interface Props {
 export interface Emits {
   /** 请求切换打开状态。 */
   'update:open': [open: boolean];
+  /** 开始打开。 */
+  open: [];
+  /** 入场动画结束。 */
+  opened: [];
   /** 请求关闭。 */
   close: [];
   /** 离场动画结束。 */
@@ -110,7 +134,7 @@ import { useComponentSize, useUiloLocale } from '@uilo/kit-config';
 import { UPopup } from '@uilo/kit-popup';
 import { mergeSubEvents, mergeSubProps } from '@uilo/kit-sub-components';
 import { useId } from '@uilo/kit-use-id';
-import { computed, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
 
 import type { EventHandlers } from '@uilo/kit-sub-components';
 
@@ -118,6 +142,8 @@ const props = withDefaults(defineProps<Props>(), {
   title: '',
   label: '',
   side: 'right',
+  modal: true,
+  withHeader: true,
   closeOnBackdrop: true,
   closeOnEscape: true,
   closable: true,
@@ -128,47 +154,78 @@ const props = withDefaults(defineProps<Props>(), {
 });
 const emit = defineEmits<Emits>();
 const { locale } = useUiloLocale();
-const size = useComponentSize(props, ['sm', 'md', 'lg']);
 defineSlots<Slots>();
 
+const PRESETS: DrawerSizePreset[] = ['sm', 'md', 'lg'];
 const WIDTH = { sm: '320px', md: '420px', lg: '560px' } as const;
-const width = computed(() => WIDTH[size.value]);
-const titleId = useId('u-drawer-title');
+const HEIGHT = { sm: '240px', md: '320px', lg: '400px' } as const;
 
+const isPreset = (value: unknown): value is DrawerSizePreset =>
+  typeof value === 'string' && (PRESETS as string[]).includes(value);
+
+const configSize = useComponentSize(props as unknown as { size?: string }, PRESETS);
+const preset = computed(() => (isPreset(props.size) ? props.size : configSize.value));
+const vertical = computed(() => props.side === 'top' || props.side === 'bottom');
+const resolveDimension = (): string => {
+  if (typeof props.size === 'number') return `${props.size}px`;
+  if (typeof props.size === 'string' && !isPreset(props.size)) return props.size;
+  return vertical.value ? HEIGHT[preset.value] : WIDTH[preset.value];
+};
+const dimension = computed(resolveDimension);
+
+const titleId = useId('u-drawer-title');
+const hasTitle = computed(() => Boolean(props.title) && props.withHeader);
 const popupRef = ref<PopupExpose | null>(null);
+
+const buildOwnProps = (): PopupProps => ({
+  open: props.open,
+  appendTo: props.appendTo,
+  position: props.side,
+  width: vertical.value ? undefined : dimension.value,
+  height: vertical.value ? dimension.value : undefined,
+  mask: props.modal,
+  flush: true,
+  zIndex: props.zIndex,
+  closeOnBackdrop: props.closeOnBackdrop,
+  closeOnEscape: props.closeOnEscape,
+  lockScroll: props.lockScroll,
+  trapFocus: props.trapFocus,
+  beforeClose: props.beforeClose,
+  inline: props.inline,
+  label: props.label,
+  labelledby: hasTitle.value ? titleId : undefined,
+});
 
 const popupProps = computed<PopupProps>(() => {
   const inner = props.subComponents?.popup;
   const { panelClass, ...rest } = inner?.props ?? {};
-  const own: PopupProps = {
-    open: props.open,
-    appendTo: props.appendTo,
-    position: props.side ?? 'right',
-    width: width.value,
-    closeOnBackdrop: props.closeOnBackdrop ?? true,
-    closeOnEscape: props.closeOnEscape ?? true,
-    lockScroll: props.lockScroll ?? true,
-    trapFocus: props.trapFocus ?? true,
-    beforeClose: props.beforeClose,
-    inline: props.inline ?? false,
-    label: props.label,
-    labelledby: props.title ? titleId : undefined,
-  };
-  const merged = mergeSubProps(rest, own);
-  return {
-    ...merged,
-    panelClass: ['u-drawer u-drawer__panel', `u-drawer__panel--${size.value}`, panelClass]
-      .filter(Boolean)
-      .join(' '),
-  };
+  const merged = mergeSubProps(rest, buildOwnProps());
+  const drawerPanel = [
+    'u-drawer u-drawer__panel',
+    `u-drawer__panel--${props.side}`,
+    `u-drawer__panel--${preset.value}`,
+    panelClass,
+  ]
+    .filter(Boolean)
+    .join(' ');
+  return { ...merged, panelClass: drawerPanel };
 });
 
 const popupEvents = computed(() =>
   mergeSubEvents(props.subComponents?.popup?.events, {
     'update:open': (open: boolean) => emit('update:open', open),
+    opened: () => emit('opened'),
     close: () => emit('close'),
     closed: () => emit('closed'),
   }),
+);
+
+watch(
+  () => props.open,
+  (open) => {
+    if (open) emit('open');
+  },
+  { immediate: true },
 );
 
 const requestClose = (): void => {
@@ -189,7 +246,7 @@ defineExpose({
 
 <template>
   <UPopup ref="popupRef" v-bind="popupProps" v-on="popupEvents">
-    <header v-if="title || $slots.header || closable" class="u-drawer__header">
+    <header v-if="withHeader && (title || $slots.header || closable)" class="u-drawer__header">
       <slot name="header">
         <h2 :id="titleId" class="u-drawer__title">{{ title }}</h2>
       </slot>
@@ -221,6 +278,14 @@ defineExpose({
 
 .u-drawer__panel--left {
   border-right: 1px solid var(--uilo-color-border-default);
+}
+
+.u-drawer__panel--top {
+  border-bottom: 1px solid var(--uilo-color-border-default);
+}
+
+.u-drawer__panel--bottom {
+  border-top: 1px solid var(--uilo-color-border-default);
 }
 
 .u-drawer__header {

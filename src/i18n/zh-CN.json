@@ -1,6 +1,10 @@
 {
   "meta.title": "抽屉",
-  "meta.description": "从侧边滑出的面板，适合详情与次要任务，支持方向、尺寸与键盘关闭。",
-  "examples.FeaturesDemo": "抽屉内容",
-  "examples.SubComponentsDemo": "抽屉内部配置"
+  "meta.description": "从四边滑出的面板，支持自定义尺寸、非模态、头部显隐、关闭拦截与完整开合事件；移动端动作面板可用底部抽屉加可点击列表实现。",
+  "examples.FeaturesDemo": "模态与关闭控制",
+  "examples.DirectionDemo": "四个方向",
+  "examples.SizeDemo": "尺寸档位与自定义",
+  "examples.CustomDemo": "自定义头部与内联",
+  "examples.EventsDemo": "打开与关闭事件",
+  "examples.ActionPanelDemo": "移动端动作面板"
 }

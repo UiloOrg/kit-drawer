@@ -90,7 +90,12 @@
   "uilo": {
     "examplesOrder": [
       "BasicDemo",
+      "DirectionDemo",
+      "SizeDemo",
       "FeaturesDemo",
+      "CustomDemo",
+      "EventsDemo",
+      "ActionPanelDemo",
       "SubComponentsDemo"
     ],
     "name": "UDrawer",

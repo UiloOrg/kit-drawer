@@ -4,7 +4,7 @@
 
 > 自动生成，请修改组件 `<script>` 块的 TSDoc、`src/i18n/*.json` 文案或 `package.json` 的 `uilo` 后运行 `pnpm docs:gen`。
 
-从侧边滑出的面板，适合详情与次要任务，支持方向、尺寸与键盘关闭。
+从四边滑出的面板，支持自定义尺寸、非模态、头部显隐、关闭拦截与完整开合事件；移动端动作面板可用底部抽屉加可点击列表实现。
 
 - 分类：浮层
 - 起始版本：0.1.0
@@ -74,35 +74,45 @@ const open = ref(false);
 ## 示例
 
 - `BasicDemo.vue`：基础用法
-- `FeaturesDemo.vue`：抽屉内容
-- `SubComponentsDemo.vue`：抽屉内部配置
+- `DirectionDemo.vue`：四个方向
+- `SizeDemo.vue`：尺寸档位与自定义
+- `FeaturesDemo.vue`：模态与关闭控制
+- `CustomDemo.vue`：自定义头部与内联
+- `EventsDemo.vue`：打开与关闭事件
+- `ActionPanelDemo.vue`：移动端动作面板
+- `SubComponentsDemo.vue`：SubComponentsDemo
 
 ## API
 
 ### 属性
 
-| 属性               | 类型                                | 默认值    | 说明                                            |
-| ------------------ | ----------------------------------- | --------- | ----------------------------------------------- |
-| `open`             | `boolean`                           | `—`       | 是否打开。                                      |
-| `appendTo?`        | `OverlayTarget`                     | `—`       | 挂载位置；默认使用全局 overlay 容器。           |
-| `title?`           | `string`                            | `—`       | 标题。                                          |
-| `label?`           | `string`                            | `—`       | 无标题时的无障碍名称。                          |
-| `side?`            | `'left' \| 'right'`                 | `'right'` | 出现方向。                                      |
-| `size?`            | `'sm' \| 'md' \| 'lg'`              | `'md'`    | 尺寸档位；未传入时跟随全局配置，未配置回退 md。 |
-| `closeOnBackdrop?` | `boolean`                           | `true`    | 点击遮罩关闭。                                  |
-| `closeOnEscape?`   | `boolean`                           | `true`    | 按 Esc 关闭。                                   |
-| `closable?`        | `boolean`                           | `true`    | 是否显示关闭按钮。                              |
-| `lockScroll?`      | `boolean`                           | `true`    | 打开时锁定页面滚动。                            |
-| `trapFocus?`       | `boolean`                           | `true`    | 焦点限制在抽屉内。                              |
-| `beforeClose?`     | `() => boolean \| Promise<boolean>` | `—`       | 关闭前拦截；返回 false 阻止关闭。               |
-| `inline?`          | `boolean`                           | `false`   | 内联渲染在文档流中，用于文档或嵌入式预览。      |
-| `subComponents?`   | `SubComponents`                     | `—`       | 内部组件配置。                                  |
+| 属性               | 类型                                   | 默认值    | 说明                                                                                                                     |
+| ------------------ | -------------------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `open`             | `boolean`                              | `—`       | 是否打开。                                                                                                               |
+| `appendTo?`        | `OverlayTarget`                        | `—`       | 挂载位置；默认使用全局 overlay 容器。                                                                                    |
+| `title?`           | `string`                               | `—`       | 标题。                                                                                                                   |
+| `label?`           | `string`                               | `—`       | 无标题时的无障碍名称。                                                                                                   |
+| `side?`            | `DrawerSide`                           | `'right'` | 出现方向。                                                                                                               |
+| `size?`            | `DrawerSizePreset \| number \| string` | `'md'`    | 面板尺寸：档位或任意 CSS 长度，数字按像素处理；左右方向控制宽度，上下方向控制高度。未传入时跟随全局配置，未配置回退 md。 |
+| `modal?`           | `boolean`                              | `true`    | 是否渲染遮罩。                                                                                                           |
+| `withHeader?`      | `boolean`                              | `true`    | 是否显示头部（标题、自定义头部与关闭按钮）。                                                                             |
+| `closeOnBackdrop?` | `boolean`                              | `true`    | 点击遮罩关闭。                                                                                                           |
+| `closeOnEscape?`   | `boolean`                              | `true`    | 按 Esc 关闭。                                                                                                            |
+| `closable?`        | `boolean`                              | `true`    | 是否显示关闭按钮。                                                                                                       |
+| `lockScroll?`      | `boolean`                              | `true`    | 打开时锁定页面滚动。                                                                                                     |
+| `trapFocus?`       | `boolean`                              | `true`    | 焦点限制在抽屉内。                                                                                                       |
+| `beforeClose?`     | `() => boolean \| Promise<boolean>`    | `—`       | 关闭前拦截；返回 false 阻止关闭。                                                                                        |
+| `zIndex?`          | `number \| string`                     | `—`       | 根层 z-index；默认使用模态层。                                                                                           |
+| `inline?`          | `boolean`                              | `false`   | 内联渲染在文档流中，用于文档或嵌入式预览。                                                                               |
+| `subComponents?`   | `SubComponents`                        | `—`       | 内部组件配置。                                                                                                           |
 
 ### 事件
 
 | 事件          | 参数              | 说明               |
 | ------------- | ----------------- | ------------------ |
 | `update:open` | `[open: boolean]` | 请求切换打开状态。 |
+| `open`        | `[]`              | 开始打开。         |
+| `opened`      | `[]`              | 入场动画结束。     |
 | `close`       | `[]`              | 请求关闭。         |
 | `closed`      | `[]`              | 离场动画结束。     |
 
@@ -123,6 +133,22 @@ const open = ref(false);
 | `footer`  | —    | 底部操作。       |
 
 ### 类型定义
+
+#### `DrawerSide`
+
+抽屉方向。
+
+```ts
+'left' | 'right' | 'top' | 'bottom';
+```
+
+#### `DrawerSizePreset`
+
+抽屉尺寸档位。
+
+```ts
+'sm' | 'md' | 'lg';
+```
 
 #### `SubComponents`
 

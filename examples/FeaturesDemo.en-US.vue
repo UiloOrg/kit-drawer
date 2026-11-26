@@ -2,49 +2,86 @@
 import { UButton } from '@uilo/kit-button';
 import { ref } from 'vue';
 
-import { UDrawer } from '@uilo/kit-drawer';
+import { UDrawer, type DrawerExpose } from '@uilo/kit-drawer';
 
-const open = ref(false);
-const beforeClose = (): boolean => true;
+const modalOpen = ref(false);
+const guardOpen = ref(false);
+const focusOpen = ref(false);
+const allowClose = ref(false);
+const drawer = ref<DrawerExpose | null>(null);
+const beforeClose = (): boolean => allowClose.value;
 </script>
 
 <template>
-  <div class="drawer-features">
+  <div class="example-stack">
     <section class="demo-item">
-      <h3 class="demo-item__title">Disable backdrop close</h3>
-      <UButton variant="primary" @click="open = true">Open drawer</UButton>
+      <h3 class="demo-item__title">Non-modal drawer</h3>
+      <UButton @click="modalOpen = true">Open drawer</UButton>
       <UDrawer
-        v-model:open="open"
-        append-to="body"
-        side="right"
-        title="Advanced settings"
-        :closable="true"
+        v-model:open="modalOpen"
+        title="Non-modal"
+        size="sm"
+        :modal="false"
+        :lock-scroll="false"
         :close-on-backdrop="false"
-        :close-on-escape="true"
-        :lock-scroll="true"
-        :trap-focus="true"
+      >
+        <p class="demo-note">No mask and no scroll lock, so the page stays interactive.</p>
+        <UButton size="sm" @click="modalOpen = false">Close</UButton>
+      </UDrawer>
+    </section>
+
+    <section class="demo-item">
+      <h3 class="demo-item__title">Guarded close</h3>
+      <UButton @click="guardOpen = true">Open drawer</UButton>
+      <UDrawer
+        ref="drawer"
+        v-model:open="guardOpen"
+        title="Guarded close"
+        size="sm"
         :before-close="beforeClose"
       >
-        <dl class="drawer-settings">
-          <div>
-            <dt>Notifications</dt>
-            <dd>Enabled</dd>
-          </div>
-          <div>
-            <dt>Auto update</dt>
-            <dd>Stable only</dd>
-          </div>
-        </dl>
+        <p class="demo-note">
+          While blocked, the mask, Escape and the close button all keep the drawer open.
+        </p>
+        <UButton size="sm" variant="secondary" @click="allowClose = !allowClose">
+          Allow closing: {{ allowClose ? 'yes' : 'no' }}
+        </UButton>
+        <template #footer>
+          <UButton size="sm" @click="drawer?.requestClose()">Request close</UButton>
+        </template>
+      </UDrawer>
+    </section>
+
+    <section class="demo-item">
+      <h3 class="demo-item__title">Explicit mount and focus</h3>
+      <UButton @click="focusOpen = true">Open drawer</UButton>
+      <UDrawer
+        v-model:open="focusOpen"
+        title="Mount and focus"
+        size="sm"
+        append-to="body"
+        :lock-scroll="true"
+        :trap-focus="true"
+        :close-on-backdrop="true"
+        :close-on-escape="true"
+      >
+        <p class="demo-note">Mounted on body with scroll lock and focus trapped inside.</p>
       </UDrawer>
     </section>
   </div>
 </template>
 
 <style scoped>
+.example-stack {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--uilo-space-6);
+}
+
 .demo-item {
   display: grid;
   justify-items: start;
-  flex: 1 1 100%;
   gap: var(--uilo-space-2);
   min-width: 0;
 }
@@ -56,24 +93,8 @@ const beforeClose = (): boolean => true;
   font-weight: var(--uilo-font-weight-medium);
 }
 
-.drawer-settings {
-  display: grid;
-  gap: var(--uilo-space-3);
+.demo-note {
   margin: 0;
-}
-
-.drawer-settings div {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--uilo-space-4);
-}
-
-.drawer-settings dt {
-  color: var(--uilo-color-text-muted);
-}
-
-.drawer-settings dd {
-  margin: 0;
-  color: var(--uilo-color-text-primary);
+  color: var(--uilo-color-text-secondary);
 }
 </style>

@@ -1,4 +1,5 @@
 import { UiloConfigProvider } from '@uilo/kit-config';
+import { UPopup } from '@uilo/kit-popup';
 import { h } from 'vue';
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
@@ -26,6 +27,57 @@ describe('UDrawer', () => {
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
     await wrapper.vm.$nextTick();
     expect(wrapper.emitted('update:open')).toEqual([[false], [false]]);
+  });
+
+  it('上下方向使用高度与预设尺寸', () => {
+    const top = mount(UDrawer, { ...options, props: { open: true, side: 'top', size: 'lg' } });
+    expect(top.find('.u-popup').classes()).toContain('u-popup--top');
+    expect(top.find('.u-popup').classes()).toContain('is-flush');
+    expect(top.find('.u-drawer__panel').classes()).toContain('u-drawer__panel--top');
+    expect(top.find('.u-popup__panel').attributes('style')).toContain('height: 400px');
+
+    const bottom = mount(UDrawer, {
+      ...options,
+      props: { open: true, side: 'bottom', size: 280 },
+    });
+    expect(bottom.find('.u-popup').classes()).toContain('u-popup--bottom');
+    expect(bottom.find('.u-popup__panel').attributes('style')).toContain('height: 280px');
+  });
+
+  it('自定义尺寸支持像素与百分比', () => {
+    const numeric = mount(UDrawer, { ...options, props: { open: true, size: 480 } });
+    expect(numeric.find('.u-popup__panel').attributes('style')).toContain('width: 480px');
+
+    const percent = mount(UDrawer, { ...options, props: { open: true, size: '40%' } });
+    expect(percent.find('.u-popup__panel').attributes('style')).toContain('width: 40%');
+  });
+
+  it('withHeader、closable 与 modal 可关闭对应区域', () => {
+    const hiddenHeader = mount(UDrawer, {
+      ...options,
+      props: { open: true, title: '标题', withHeader: false },
+    });
+    expect(hiddenHeader.find('.u-drawer__header').exists()).toBe(false);
+
+    const noClose = mount(UDrawer, {
+      ...options,
+      props: { open: true, title: '标题', closable: false },
+    });
+    expect(noClose.find('.u-drawer__close').exists()).toBe(false);
+
+    const noMask = mount(UDrawer, { ...options, props: { open: true, modal: false } });
+    expect(noMask.find('.u-mask').exists()).toBe(false);
+  });
+
+  it('转发 open/opened 事件并透传 zIndex', async () => {
+    const wrapper = mount(UDrawer, {
+      ...options,
+      props: { open: true, zIndex: 3100 },
+    });
+    expect(wrapper.emitted('open')).toEqual([[]]);
+    wrapper.findComponent(UPopup).vm.$emit('opened');
+    expect(wrapper.emitted('opened')).toEqual([[]]);
+    expect(wrapper.find('.u-popup').attributes('style')).toContain('z-index: 3100');
   });
 
   it('关闭时不渲染', () => {
