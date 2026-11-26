@@ -34,7 +34,9 @@ describe('UDrawer', () => {
     expect(top.find('.u-popup').classes()).toContain('u-popup--top');
     expect(top.find('.u-popup').classes()).toContain('is-flush');
     expect(top.find('.u-drawer__panel').classes()).toContain('u-drawer__panel--top');
-    expect(top.find('.u-popup__panel').attributes('style')).toContain('height: 400px');
+    expect(top.find('.u-popup__panel').attributes('style')).toContain(
+      'height: var(--uilo-drawer-height-lg, 400px)',
+    );
 
     const bottom = mount(UDrawer, {
       ...options,

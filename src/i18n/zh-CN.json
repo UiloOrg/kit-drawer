@@ -6,5 +6,7 @@
   "examples.SizeDemo": "尺寸档位与自定义",
   "examples.CustomDemo": "自定义头部与内联",
   "examples.EventsDemo": "打开与关闭事件",
-  "examples.ActionPanelDemo": "移动端动作面板"
+  "examples.ActionPanelDemo": "移动端动作面板",
+  "examples.BasicDemo": "基础用法",
+  "examples.SubComponentsDemo": "内部弹层配置"
 }

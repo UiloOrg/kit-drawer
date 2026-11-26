@@ -134,7 +134,7 @@ import { useComponentSize, useUiloLocale } from '@uilo/kit-config';
 import { UPopup } from '@uilo/kit-popup';
 import { mergeSubEvents, mergeSubProps } from '@uilo/kit-sub-components';
 import { useId } from '@uilo/kit-use-id';
-import { computed, ref, watch } from 'vue';
+import { computed, ref, useSlots, watch } from 'vue';
 
 import type { EventHandlers } from '@uilo/kit-sub-components';
 
@@ -154,11 +154,20 @@ const props = withDefaults(defineProps<Props>(), {
 });
 const emit = defineEmits<Emits>();
 const { locale } = useUiloLocale();
+const slots = useSlots();
 defineSlots<Slots>();
 
 const PRESETS: DrawerSizePreset[] = ['sm', 'md', 'lg'];
-const WIDTH = { sm: '320px', md: '420px', lg: '560px' } as const;
-const HEIGHT = { sm: '240px', md: '320px', lg: '400px' } as const;
+const WIDTH = {
+  sm: 'var(--uilo-drawer-width-sm, 320px)',
+  md: 'var(--uilo-drawer-width-md, 420px)',
+  lg: 'var(--uilo-drawer-width-lg, 560px)',
+} as const;
+const HEIGHT = {
+  sm: 'var(--uilo-drawer-height-sm, 240px)',
+  md: 'var(--uilo-drawer-height-md, 320px)',
+  lg: 'var(--uilo-drawer-height-lg, 400px)',
+} as const;
 
 const isPreset = (value: unknown): value is DrawerSizePreset =>
   typeof value === 'string' && (PRESETS as string[]).includes(value);
@@ -174,6 +183,9 @@ const resolveDimension = (): string => {
 const dimension = computed(resolveDimension);
 
 const titleId = useId('u-drawer-title');
+const soloHeader = computed(
+  () => props.withHeader && props.closable && !props.title && !slots.header,
+);
 const hasTitle = computed(() => Boolean(props.title) && props.withHeader);
 const popupRef = ref<PopupExpose | null>(null);
 
@@ -204,6 +216,7 @@ const popupProps = computed<PopupProps>(() => {
     'u-drawer u-drawer__panel',
     `u-drawer__panel--${props.side}`,
     `u-drawer__panel--${preset.value}`,
+    soloHeader.value ? 'u-drawer__panel--solo' : '',
     panelClass,
   ]
     .filter(Boolean)
@@ -257,7 +270,9 @@ defineExpose({
         :aria-label="locale.common.close"
         @click="requestClose"
       >
-        ×
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
       </button>
     </header>
     <div class="u-drawer__body"><slot /></div>
@@ -267,9 +282,9 @@ defineExpose({
 
 <style scoped>
 .u-drawer__panel {
-  gap: var(--uilo-space-4);
   max-width: 100vw;
-  padding: var(--uilo-space-6);
+  overflow: hidden;
+  padding: 0;
 }
 
 .u-drawer__panel--right {
@@ -290,33 +305,53 @@ defineExpose({
 
 .u-drawer__header {
   display: flex;
+  flex: none;
   align-items: center;
   justify-content: space-between;
   gap: var(--uilo-space-3);
+  padding: var(--uilo-space-4) var(--uilo-space-6);
+  border-bottom: 1px solid var(--uilo-color-border-subtle);
 }
 
 .u-drawer__title {
   margin: 0;
-  font-size: var(--uilo-font-size-16);
+  font-size: var(--uilo-font-size-18);
   font-weight: var(--uilo-font-weight-semibold);
+  letter-spacing: var(--uilo-letter-spacing-tight);
+  line-height: var(--uilo-line-height-snug);
 }
 
 .u-drawer__close {
+  display: inline-flex;
   flex: none;
-  width: 24px;
-  height: 24px;
+  align-items: center;
+  justify-content: center;
+  width: var(--uilo-space-8);
+  height: var(--uilo-space-8);
   padding: 0;
   border: 0;
-  border-radius: var(--uilo-radius-sm);
+  border-radius: var(--uilo-radius-full);
   background: transparent;
   color: var(--uilo-color-text-secondary);
   cursor: pointer;
-  font-size: var(--uilo-font-size-18);
   line-height: var(--uilo-line-height-none);
+  transition: background var(--uilo-duration-fast) var(--uilo-ease-out);
+}
+
+.u-drawer__close svg {
+  width: var(--uilo-icon-size-16);
+  height: var(--uilo-icon-size-16);
+}
+
+.u-drawer__close path {
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-width: 2;
 }
 
 .u-drawer__close:hover {
-  background: var(--uilo-color-bg-accent);
+  background: var(--uilo-color-bg-subtle);
   color: var(--uilo-color-text-primary);
 }
 
@@ -326,16 +361,39 @@ defineExpose({
 }
 
 .u-drawer__body {
+  display: flex;
   flex: 1;
+  flex-direction: column;
+  gap: var(--uilo-space-4);
   min-width: 0;
-  font-size: var(--uilo-font-size-13);
+  min-height: 0;
+  overflow: auto;
+  padding: var(--uilo-space-6);
+  font-size: var(--uilo-font-size-14);
   line-height: var(--uilo-line-height-body);
 }
 
 .u-drawer__footer {
   display: flex;
+  flex: none;
+  align-items: center;
   justify-content: flex-end;
   gap: var(--uilo-space-2);
+  padding: var(--uilo-space-4) var(--uilo-space-6);
+  border-top: 1px solid var(--uilo-color-border-subtle);
+  background: var(--uilo-color-bg-subtle);
+}
+
+.u-drawer__panel--solo .u-drawer__header {
+  position: absolute;
+  top: var(--uilo-space-3);
+  right: var(--uilo-space-3);
+  padding: 0;
+  border: 0;
+}
+
+.u-drawer__panel--solo .u-drawer__body {
+  padding-top: calc(var(--uilo-space-6) + var(--uilo-space-4));
 }
 
 @media (width <= 480px) {
