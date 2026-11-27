@@ -2,24 +2,45 @@
 import type { OverlayTarget } from '@uilo/kit-overlay';
 import type { PopupEmits, PopupExpose, PopupProps } from '@uilo/kit-popup';
 
-/** 内部弹层配置。 */
+/**
+ * 内部弹层配置。
+ * @en Internal popup configuration.
+ */
 export interface DrawerPopupPart {
-  /** 弹层 props。 */
+  /**
+   * 弹层 props。
+   * @en Popup props.
+   */
   props?: Partial<PopupProps>;
-  /** 弹层事件。 */
+  /**
+   * 弹层事件。
+   * @en Popup events.
+   */
   events?: EventHandlers<PopupEmits>;
 }
 
-/** 内部组件配置。 */
+/**
+ * 内部组件配置。
+ * @en Internal component configuration.
+ */
 export interface SubComponents {
-  /** 内部弹层。 */
+  /**
+   * 内部弹层。
+   * @en Internal popup.
+   */
   popup?: DrawerPopupPart;
 }
 
-/** 抽屉方向。 */
+/**
+ * 抽屉方向。
+ * @en Drawer direction.
+ */
 export type DrawerSide = 'left' | 'right' | 'top' | 'bottom';
 
-/** 抽屉尺寸档位。 */
+/**
+ * 抽屉尺寸档位。
+ * @en Drawer size.
+ */
 export type DrawerSizePreset = 'sm' | 'md' | 'lg';
 
 /** 抽屉属性。 */
@@ -90,7 +111,10 @@ export interface Props {
    * @default false
    */
   inline?: boolean;
-  /** 内部组件配置。 */
+  /**
+   * 内部组件配置。
+   * @en Internal component configuration.
+   */
   subComponents?: SubComponents;
 }
 
