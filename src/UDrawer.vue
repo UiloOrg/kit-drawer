@@ -154,7 +154,7 @@ export interface Expose {
 </script>
 
 <script setup lang="ts">
-import { useComponentSize, useUiloLocale } from '@uilo/kit-config';
+import { useComponentSize, useUiloLocale, useComponentProps } from '@uilo/kit-config';
 import { UPopup } from '@uilo/kit-popup';
 import { mergeSubEvents, mergeSubProps } from '@uilo/kit-sub-components';
 import { useId } from '@uilo/kit-use-id';
@@ -162,7 +162,7 @@ import { computed, ref, useSlots, watch } from 'vue';
 
 import type { EventHandlers } from '@uilo/kit-sub-components';
 
-const props = withDefaults(defineProps<Props>(), {
+const rawProps = withDefaults(defineProps<Props>(), {
   title: '',
   label: '',
   side: 'right',
@@ -177,6 +177,7 @@ const props = withDefaults(defineProps<Props>(), {
   subComponents: () => ({}),
 });
 const emit = defineEmits<Emits>();
+const props = useComponentProps('UDrawer', rawProps);
 const { locale } = useUiloLocale();
 const slots = useSlots();
 defineSlots<Slots>();
@@ -196,7 +197,7 @@ const HEIGHT = {
 const isPreset = (value: unknown): value is DrawerSizePreset =>
   typeof value === 'string' && (PRESETS as string[]).includes(value);
 
-const configSize = useComponentSize(props as unknown as { size?: string }, PRESETS);
+const configSize = useComponentSize(props as unknown as { size?: string }, PRESETS, 'UDrawer');
 const preset = computed(() => (isPreset(props.size) ? props.size : configSize.value));
 const vertical = computed(() => props.side === 'top' || props.side === 'bottom');
 const resolveDimension = (): string => {

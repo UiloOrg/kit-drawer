@@ -613,8 +613,8 @@ const closed = ref(false);
 | ------------------ | -------------------------------------- | --------- | -------------------------------------------------------------------------------------------------------------- |
 | `open`             | `boolean`                              | `—`       | Whether the drawer is open.                                                                                    |
 | `appendTo?`        | `OverlayTarget`                        | `—`       | Mount target; defaults to the global overlay container.                                                        |
-| `title?`           | `string`                               | `—`       | Drawer title.                                                                                                  |
-| `label?`           | `string`                               | `—`       | Accessible name when no title is provided.                                                                     |
+| `title?`           | `string`                               | `''`      | Drawer title.                                                                                                  |
+| `label?`           | `string`                               | `''`      | Accessible name when no title is provided.                                                                     |
 | `side?`            | `DrawerSide`                           | `'right'` | Side the drawer slides in from: left, right, top or bottom.                                                    |
 | `size?`            | `DrawerSizePreset \| number \| string` | `'md'`    | Panel size: preset, CSS length or number (px). Side drawers size the width, top and bottom drawers the height. |
 | `modal?`           | `boolean`                              | `true`    | Render the backdrop.                                                                                           |
@@ -627,7 +627,7 @@ const closed = ref(false);
 | `beforeClose?`     | `() => boolean \| Promise<boolean>`    | `—`       | Intercept closing; return false to keep it open.                                                               |
 | `zIndex?`          | `number \| string`                     | `—`       | Root z-index; defaults to the modal layer.                                                                     |
 | `inline?`          | `boolean`                              | `false`   | Render inline in the document flow for docs or previews.                                                       |
-| `subComponents?`   | `SubComponents`                        | `—`       | Subcomponent configuration.                                                                                    |
+| `subComponents?`   | `SubComponents`                        | `{}`      | Subcomponent configuration.                                                                                    |
 
 ### Events
 

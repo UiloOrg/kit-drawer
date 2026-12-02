@@ -607,8 +607,8 @@ const closed = ref(false);
 | ------------------ | -------------------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------ |
 | `open`             | `boolean`                              | `—`       | 是否打开。                                                                                                               |
 | `appendTo?`        | `OverlayTarget`                        | `—`       | 挂载位置；默认使用全局 overlay 容器。                                                                                    |
-| `title?`           | `string`                               | `—`       | 标题。                                                                                                                   |
-| `label?`           | `string`                               | `—`       | 无标题时的无障碍名称。                                                                                                   |
+| `title?`           | `string`                               | `''`      | 标题。                                                                                                                   |
+| `label?`           | `string`                               | `''`      | 无标题时的无障碍名称。                                                                                                   |
 | `side?`            | `DrawerSide`                           | `'right'` | 出现方向。                                                                                                               |
 | `size?`            | `DrawerSizePreset \| number \| string` | `'md'`    | 面板尺寸：档位或任意 CSS 长度，数字按像素处理；左右方向控制宽度，上下方向控制高度。未传入时跟随全局配置，未配置回退 md。 |
 | `modal?`           | `boolean`                              | `true`    | 是否渲染遮罩。                                                                                                           |
@@ -621,7 +621,7 @@ const closed = ref(false);
 | `beforeClose?`     | `() => boolean \| Promise<boolean>`    | `—`       | 关闭前拦截；返回 false 阻止关闭。                                                                                        |
 | `zIndex?`          | `number \| string`                     | `—`       | 根层 z-index；默认使用模态层。                                                                                           |
 | `inline?`          | `boolean`                              | `false`   | 内联渲染在文档流中，用于文档或嵌入式预览。                                                                               |
-| `subComponents?`   | `SubComponents`                        | `—`       | 内部组件配置。                                                                                                           |
+| `subComponents?`   | `SubComponents`                        | `{}`      | 内部组件配置。                                                                                                           |
 
 ### 事件
 
