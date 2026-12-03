@@ -426,4 +426,11 @@ defineExpose({
     padding: var(--uilo-space-4);
   }
 }
+
+/* 手机触屏：抽屉贴安全区，底部操作不压 Home Indicator */
+@media (pointer: coarse) and (width < 640px) {
+  .u-drawer__footer {
+    padding-bottom: max(var(--uilo-space-4), var(--uilo-safe-area-bottom));
+  }
+}
 </style>
