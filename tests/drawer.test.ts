@@ -35,7 +35,7 @@ describe('UDrawer', () => {
     expect(top.find('.u-popup').classes()).toContain('is-flush');
     expect(top.find('.u-drawer__panel').classes()).toContain('u-drawer__panel--top');
     expect(top.find('.u-popup__panel').attributes('style')).toContain(
-      'height: var(--uilo-drawer-height-lg, 400px)',
+      'height: var(--uilo-drawer-height-lg)',
     );
 
     const bottom = mount(UDrawer, {
@@ -43,12 +43,16 @@ describe('UDrawer', () => {
       props: { open: true, side: 'bottom', size: 280 },
     });
     expect(bottom.find('.u-popup').classes()).toContain('u-popup--bottom');
-    expect(bottom.find('.u-popup__panel').attributes('style')).toContain('height: 280px');
+    expect(bottom.find('.u-popup__panel').attributes('style')).toContain(
+      'height: calc(280 * var(--uilo-unit))',
+    );
   });
 
   it('自定义尺寸支持像素与百分比', () => {
     const numeric = mount(UDrawer, { ...options, props: { open: true, size: 480 } });
-    expect(numeric.find('.u-popup__panel').attributes('style')).toContain('width: 480px');
+    expect(numeric.find('.u-popup__panel').attributes('style')).toContain(
+      'width: calc(480 * var(--uilo-unit))',
+    );
 
     const percent = mount(UDrawer, { ...options, props: { open: true, size: '40%' } });
     expect(percent.find('.u-popup__panel').attributes('style')).toContain('width: 40%');

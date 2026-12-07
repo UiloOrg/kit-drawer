@@ -184,14 +184,14 @@ defineSlots<Slots>();
 
 const PRESETS: DrawerSizePreset[] = ['sm', 'md', 'lg'];
 const WIDTH = {
-  sm: 'var(--uilo-drawer-width-sm, 320px)',
-  md: 'var(--uilo-drawer-width-md, 420px)',
-  lg: 'var(--uilo-drawer-width-lg, 560px)',
+  sm: 'var(--uilo-drawer-width-sm)',
+  md: 'var(--uilo-drawer-width-md)',
+  lg: 'var(--uilo-drawer-width-lg)',
 } as const;
 const HEIGHT = {
-  sm: 'var(--uilo-drawer-height-sm, 240px)',
-  md: 'var(--uilo-drawer-height-md, 320px)',
-  lg: 'var(--uilo-drawer-height-lg, 400px)',
+  sm: 'var(--uilo-drawer-height-sm)',
+  md: 'var(--uilo-drawer-height-md)',
+  lg: 'var(--uilo-drawer-height-lg)',
 } as const;
 
 const isPreset = (value: unknown): value is DrawerSizePreset =>
@@ -201,7 +201,7 @@ const configSize = useComponentSize(props as unknown as { size?: string }, PRESE
 const preset = computed(() => (isPreset(props.size) ? props.size : configSize.value));
 const vertical = computed(() => props.side === 'top' || props.side === 'bottom');
 const resolveDimension = (): string => {
-  if (typeof props.size === 'number') return `${props.size}px`;
+  if (typeof props.size === 'number') return `calc(${props.size} * var(--uilo-unit))`;
   if (typeof props.size === 'string' && !isPreset(props.size)) return props.size;
   return vertical.value ? HEIGHT[preset.value] : WIDTH[preset.value];
 };
@@ -313,19 +313,19 @@ defineExpose({
 }
 
 .u-drawer__panel--right {
-  border-left: 1px solid var(--uilo-color-border-default);
+  border-left: var(--uilo-border-width-hairline) solid var(--uilo-color-border-default);
 }
 
 .u-drawer__panel--left {
-  border-right: 1px solid var(--uilo-color-border-default);
+  border-right: var(--uilo-border-width-hairline) solid var(--uilo-color-border-default);
 }
 
 .u-drawer__panel--top {
-  border-bottom: 1px solid var(--uilo-color-border-default);
+  border-bottom: var(--uilo-border-width-hairline) solid var(--uilo-color-border-default);
 }
 
 .u-drawer__panel--bottom {
-  border-top: 1px solid var(--uilo-color-border-default);
+  border-top: var(--uilo-border-width-hairline) solid var(--uilo-color-border-default);
 }
 
 .u-drawer__header {
@@ -335,7 +335,7 @@ defineExpose({
   justify-content: space-between;
   gap: var(--uilo-space-3);
   padding: var(--uilo-space-4) var(--uilo-space-6);
-  border-bottom: 1px solid var(--uilo-color-border-subtle);
+  border-bottom: var(--uilo-border-width-hairline) solid var(--uilo-color-border-subtle);
 }
 
 .u-drawer__title {
@@ -405,7 +405,7 @@ defineExpose({
   justify-content: flex-end;
   gap: var(--uilo-space-2);
   padding: var(--uilo-space-4) var(--uilo-space-6);
-  border-top: 1px solid var(--uilo-color-border-subtle);
+  border-top: var(--uilo-border-width-hairline) solid var(--uilo-color-border-subtle);
   background: var(--uilo-color-bg-subtle);
 }
 

@@ -87,7 +87,7 @@ const bare = ref(false);
 }
 
 .inline-frame {
-  width: 260px;
+  width: calc(260 * var(--uilo-unit));
 }
 
 .demo-note {
