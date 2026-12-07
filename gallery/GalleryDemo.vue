@@ -18,8 +18,8 @@ import { UDrawer } from '@uilo/kit-drawer';
   display: flex;
   align-items: stretch;
   justify-content: flex-end;
-  width: 200px;
-  height: 96px;
+  width: calc(200 * var(--uilo-unit));
+  height: var(--uilo-size-96);
   padding: var(--uilo-space-2);
   overflow: hidden;
   border-radius: var(--uilo-radius-lg);
@@ -36,7 +36,7 @@ import { UDrawer } from '@uilo/kit-drawer';
 .gallery-demo :deep(.u-popup) {
   position: relative;
   z-index: 1;
-  width: 132px;
+  width: var(--uilo-size-132);
   height: 100%;
 }
 
