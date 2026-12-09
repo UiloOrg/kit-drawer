@@ -112,6 +112,17 @@ export interface Props {
    */
   inline?: boolean;
   /**
+   * 主体附加类名。
+   * @en Extra class name for the drawer body.
+   */
+  bodyClass?: string;
+  /**
+   * 主体是否使用默认内边距。
+   * @default true
+   * @en Whether the drawer body keeps default padding.
+   */
+  padded?: boolean;
+  /**
    * 内部组件配置。
    * @en Internal component configuration.
    */
@@ -157,12 +168,17 @@ export interface Expose {
 import { useComponentSize, useUiloLocale, useComponentProps } from '@uilo/kit-config';
 import { UPopup } from '@uilo/kit-popup';
 import { mergeSubEvents, mergeSubProps } from '@uilo/kit-sub-components';
+import { px } from '@uilo/kit-unit';
 import { useId } from '@uilo/kit-use-id';
 import { computed, ref, useSlots, watch } from 'vue';
 
 import type { EventHandlers } from '@uilo/kit-sub-components';
 
 const rawProps = withDefaults(defineProps<Props>(), {
+  appendTo: undefined,
+  size: undefined,
+  beforeClose: undefined,
+  zIndex: undefined,
   title: '',
   label: '',
   side: 'right',
@@ -174,6 +190,8 @@ const rawProps = withDefaults(defineProps<Props>(), {
   lockScroll: true,
   trapFocus: true,
   inline: false,
+  bodyClass: '',
+  padded: true,
   subComponents: () => ({}),
 });
 const emit = defineEmits<Emits>();
@@ -201,7 +219,7 @@ const configSize = useComponentSize(props as unknown as { size?: string }, PRESE
 const preset = computed(() => (isPreset(props.size) ? props.size : configSize.value));
 const vertical = computed(() => props.side === 'top' || props.side === 'bottom');
 const resolveDimension = (): string => {
-  if (typeof props.size === 'number') return `calc(${props.size} * var(--uilo-unit))`;
+  if (typeof props.size === 'number') return px(props.size);
   if (typeof props.size === 'string' && !isPreset(props.size)) return props.size;
   return vertical.value ? HEIGHT[preset.value] : WIDTH[preset.value];
 };
@@ -227,6 +245,7 @@ const buildOwnProps = (): PopupProps => ({
   closeOnEscape: props.closeOnEscape,
   lockScroll: props.lockScroll,
   trapFocus: props.trapFocus,
+  initialFocus: 'panel',
   beforeClose: props.beforeClose,
   inline: props.inline,
   label: props.label,
@@ -300,14 +319,16 @@ defineExpose({
         </svg>
       </button>
     </header>
-    <div class="u-drawer__body"><slot /></div>
+    <div class="u-drawer__body" :class="[bodyClass, { 'u-drawer__body--flush': !padded }]">
+      <slot />
+    </div>
     <footer v-if="$slots.footer" class="u-drawer__footer"><slot name="footer" /></footer>
   </UPopup>
 </template>
 
 <style scoped>
 .u-drawer__panel {
-  max-width: 100vw;
+  max-width: 100%;
   overflow: hidden;
   padding: 0;
 }
@@ -351,8 +372,8 @@ defineExpose({
   flex: none;
   align-items: center;
   justify-content: center;
-  width: var(--uilo-space-8);
-  height: var(--uilo-space-8);
+  width: max(var(--uilo-space-8), var(--uilo-control-height-touch-min));
+  height: max(var(--uilo-space-8), var(--uilo-control-height-touch-min));
   padding: 0;
   border: 0;
   border-radius: var(--uilo-radius-full);
@@ -380,11 +401,6 @@ defineExpose({
   color: var(--uilo-color-text-primary);
 }
 
-.u-drawer__close:focus-visible {
-  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-focus-ring);
-  outline-offset: var(--uilo-focus-ring-offset);
-}
-
 .u-drawer__body {
   display: flex;
   flex: 1;
@@ -396,6 +412,11 @@ defineExpose({
   padding: var(--uilo-space-6);
   font-size: var(--uilo-font-size-14);
   line-height: var(--uilo-line-height-body);
+}
+
+.u-drawer__body--flush {
+  gap: 0;
+  padding: 0;
 }
 
 .u-drawer__footer {

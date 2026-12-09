@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/uilo-kit-lockup-dark.svg" />
+    <img src="./assets/uilo-kit-lockup.svg" alt="Uilo Kit" width="168" />
+  </picture>
+</p>
+
 # UDrawer 抽屉
 
 [English](https://github.com/UiloOrg/kit-drawer/blob/main/README.md) | 简体中文
@@ -376,7 +383,7 @@ const bare = ref(false);
 }
 
 .inline-frame {
-  width: 260px;
+  width: calc(260 * var(--uilo-unit));
 }
 
 .demo-note {
@@ -599,39 +606,85 @@ const closed = ref(false);
 </style>
 ```
 
+## 移动端
+
+移动端选择类面板统一使用 `UDrawerMobile`。它基于 `UDrawer`，固定从底部出现，默认高度随内容自适应，最大不超出视口，并保留遮罩、滚动锁、焦点陷阱与安全区。默认不显示右上关闭按钮、内容无内边距；需要时显式传 `closable` 与 `padded`。移动端效果直接使用文档站的响应式预览查看，不单独提供示例。
+
+### 默认配置
+
+`UDrawerMobile` 使用独立命名空间，不影响 `UDrawer`：
+
+```ts
+createUiloConfig({
+  componentsDefault: {
+    UDrawerMobile: {
+      props: {
+        size: 'min(85dvh, 720px)',
+        closable: true,
+      },
+    },
+  },
+});
+```
+
+`componentsDefault.UDrawer` 只作用于 `UDrawer`，不会改变 `UDrawerMobile`。
+
+### 面板模式
+
+选择类组件通过 `useMobileDrawer` 解析 `mobileMode`：
+
+- `auto`：粗指针使用移动抽屉，其余使用锚定浮层。
+- `popover`：强制锚定浮层。
+- `sheet`：强制移动抽屉。
+
+### 统一切换配置
+
+所有选择类组件共享 `componentsDefault.UPicker.props.mobileMode`，组件显式 `mobileMode` 优先：
+
+```ts
+createUiloConfig({
+  componentsDefault: {
+    UPicker: { props: { mobileMode: 'sheet' } },
+  },
+});
+```
+
+### 底部操作
+
+移动面板底部统一使用 `UDrawerActions`，只传文案、确认显隐与禁用，不自写按钮：
+
+```html
+<UDrawerMobile v-bind="drawerProps">
+  <PanelContent />
+  <template #footer>
+    <UDrawerActions
+      show-confirm
+      :confirm-disabled="!canConfirm"
+      @cancel="close"
+      @confirm="confirm"
+    />
+  </template>
+</UDrawerMobile>
+```
+
 ## API
 
 ### 属性
 
-| 属性               | 类型                                   | 默认值    | 说明                                                                                                                     |
-| ------------------ | -------------------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `open`             | `boolean`                              | `—`       | 是否打开。                                                                                                               |
-| `appendTo?`        | `OverlayTarget`                        | `—`       | 挂载位置；默认使用全局 overlay 容器。                                                                                    |
-| `title?`           | `string`                               | `''`      | 标题。                                                                                                                   |
-| `label?`           | `string`                               | `''`      | 无标题时的无障碍名称。                                                                                                   |
-| `side?`            | `DrawerSide`                           | `'right'` | 出现方向。                                                                                                               |
-| `size?`            | `DrawerSizePreset \| number \| string` | `'md'`    | 面板尺寸：档位或任意 CSS 长度，数字按像素处理；左右方向控制宽度，上下方向控制高度。未传入时跟随全局配置，未配置回退 md。 |
-| `modal?`           | `boolean`                              | `true`    | 是否渲染遮罩。                                                                                                           |
-| `withHeader?`      | `boolean`                              | `true`    | 是否显示头部（标题、自定义头部与关闭按钮）。                                                                             |
-| `closeOnBackdrop?` | `boolean`                              | `true`    | 点击遮罩关闭。                                                                                                           |
-| `closeOnEscape?`   | `boolean`                              | `true`    | 按 Esc 关闭。                                                                                                            |
-| `closable?`        | `boolean`                              | `true`    | 是否显示关闭按钮。                                                                                                       |
-| `lockScroll?`      | `boolean`                              | `true`    | 打开时锁定页面滚动。                                                                                                     |
-| `trapFocus?`       | `boolean`                              | `true`    | 焦点限制在抽屉内。                                                                                                       |
-| `beforeClose?`     | `() => boolean \| Promise<boolean>`    | `—`       | 关闭前拦截；返回 false 阻止关闭。                                                                                        |
-| `zIndex?`          | `number \| string`                     | `—`       | 根层 z-index；默认使用模态层。                                                                                           |
-| `inline?`          | `boolean`                              | `false`   | 内联渲染在文档流中，用于文档或嵌入式预览。                                                                               |
-| `subComponents?`   | `SubComponents`                        | `{}`      | 内部组件配置。                                                                                                           |
+| 属性               | 类型      | 默认值  | 说明                             |
+| ------------------ | --------- | ------- | -------------------------------- |
+| `cancelText?`      | `string`  | `''`    | 取消按钮文案；默认取当前语言包。 |
+| `confirmText?`     | `string`  | `''`    | 确认按钮文案；默认取当前语言包。 |
+| `showConfirm?`     | `boolean` | `false` | 是否显示确认按钮。               |
+| `confirmDisabled?` | `boolean` | `false` | 确认按钮是否禁用。               |
+| `cancelDisabled?`  | `boolean` | `false` | 取消按钮是否禁用。               |
 
 ### 事件
 
-| 事件          | 参数              | 说明               |
-| ------------- | ----------------- | ------------------ |
-| `update:open` | `[open: boolean]` | 请求切换打开状态。 |
-| `open`        | `[]`              | 开始打开。         |
-| `opened`      | `[]`              | 入场动画结束。     |
-| `close`       | `[]`              | 请求关闭。         |
-| `closed`      | `[]`              | 离场动画结束。     |
+| 事件      | 参数 | 说明       |
+| --------- | ---- | ---------- |
+| `cancel`  | `[]` | 点击取消。 |
+| `confirm` | `[]` | 点击确认。 |
 
 ### 实例方法
 
@@ -651,35 +704,36 @@ const closed = ref(false);
 
 ### 类型定义
 
-#### `DrawerSide`
+#### `MobileDrawerMode`
 
-抽屉方向。
-
-```ts
-'left' | 'right' | 'top' | 'bottom';
-```
-
-#### `DrawerSizePreset`
-
-抽屉尺寸档位。
+移动面板模式：跟随输入能力、强制浮层或强制底部抽屉。
 
 ```ts
-'sm' | 'md' | 'lg';
+MobileMode;
 ```
 
-#### `SubComponents`
+#### `UseMobileDrawerOptions`
 
-内部组件配置。
+`useMobileDrawer` 参数。
 
-| 字段     | 类型              | 默认值 | 说明       |
-| -------- | ----------------- | ------ | ---------- |
-| `popup?` | `DrawerPopupPart` | `—`    | 内部弹层。 |
+| 字段    | 类型                                  | 默认值 | 说明                                                                               |
+| ------- | ------------------------------------- | ------ | ---------------------------------------------------------------------------------- |
+| `open?` | `() => boolean`                       | `—`    | 当前面板是否打开。                                                                 |
+| `mode?` | `() => MobileDrawerMode \| undefined` | `—`    | 面板模式；未传时读取 `componentsDefault.UPicker.props.mobileMode`，再回退 `auto`。 |
 
-#### `DrawerPopupPart`
+### 函数
 
-内部弹层配置。
+#### `useMobileDrawer`
 
-| 字段      | 类型                        | 默认值 | 说明         |
-| --------- | --------------------------- | ------ | ------------ |
-| `props?`  | `Partial<PopupProps>`       | `—`    | 弹层 props。 |
-| `events?` | `EventHandlers<PopupEmits>` | `—`    | 弹层事件。   |
+```ts
+useMobileDrawer(options?: UseMobileDrawerOptions)
+```
+
+统一移动面板判定。
+只负责 surface 选择；抽屉默认值与全局配置由 `UDrawerMobile` 承担。
+
+| 参数       | 类型                     | 默认值 | 说明 |
+| ---------- | ------------------------ | ------ | ---- |
+| `options?` | `UseMobileDrawerOptions` | `{}`   | —    |
+
+**返回值**：`void`

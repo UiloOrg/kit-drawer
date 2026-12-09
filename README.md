@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/uilo-kit-lockup-dark.svg" />
+    <img src="./assets/uilo-kit-lockup.svg" alt="Uilo Kit" width="168" />
+  </picture>
+</p>
+
 # UDrawer Drawer
 
 English | [简体中文](https://github.com/UiloOrg/kit-drawer/blob/main/README.zh-CN.md)
@@ -382,7 +389,7 @@ const bare = ref(false);
 }
 
 .inline-frame {
-  width: 260px;
+  width: calc(260 * var(--uilo-unit));
 }
 
 .demo-note {
@@ -605,39 +612,85 @@ const closed = ref(false);
 </style>
 ```
 
+## Mobile
+
+Mobile picker panels use `UDrawerMobile`. It is based on `UDrawer`, always appears from the bottom, defaults to content height and never exceeds the viewport, and keeps the mask, scroll lock, focus trap, and safe area. The close button is hidden and the body is flush by default; pass `closable` and `padded` explicitly when needed. Use the docs site responsive preview for the mobile result; no separate example is provided.
+
+### Defaults
+
+`UDrawerMobile` uses its own namespace and does not affect `UDrawer`:
+
+```ts
+createUiloConfig({
+  componentsDefault: {
+    UDrawerMobile: {
+      props: {
+        size: 'min(85dvh, 720px)',
+        closable: true,
+      },
+    },
+  },
+});
+```
+
+`componentsDefault.UDrawer` only applies to `UDrawer` and never changes `UDrawerMobile`.
+
+### Panel mode
+
+Picker components resolve `mobileMode` through `useMobileDrawer`:
+
+- `auto`: coarse pointers use the mobile drawer, others use the anchored overlay.
+- `popover`: force the anchored overlay.
+- `sheet`: force the mobile drawer.
+
+### Shared mode
+
+All picker components share `componentsDefault.UPicker.props.mobileMode`; an explicit component `mobileMode` wins:
+
+```ts
+createUiloConfig({
+  componentsDefault: {
+    UPicker: { props: { mobileMode: 'sheet' } },
+  },
+});
+```
+
+### Footer actions
+
+Use `UDrawerActions` for every mobile picker footer. Pass text, confirm visibility, and disabled state only; do not hand-roll buttons:
+
+```html
+<UDrawerMobile v-bind="drawerProps">
+  <PanelContent />
+  <template #footer>
+    <UDrawerActions
+      show-confirm
+      :confirm-disabled="!canConfirm"
+      @cancel="close"
+      @confirm="confirm"
+    />
+  </template>
+</UDrawerMobile>
+```
+
 ## API
 
 ### Props
 
-| Prop               | Type                                   | Default   | Description                                                                                                    |
-| ------------------ | -------------------------------------- | --------- | -------------------------------------------------------------------------------------------------------------- |
-| `open`             | `boolean`                              | `—`       | Whether the drawer is open.                                                                                    |
-| `appendTo?`        | `OverlayTarget`                        | `—`       | Mount target; defaults to the global overlay container.                                                        |
-| `title?`           | `string`                               | `''`      | Drawer title.                                                                                                  |
-| `label?`           | `string`                               | `''`      | Accessible name when no title is provided.                                                                     |
-| `side?`            | `DrawerSide`                           | `'right'` | Side the drawer slides in from: left, right, top or bottom.                                                    |
-| `size?`            | `DrawerSizePreset \| number \| string` | `'md'`    | Panel size: preset, CSS length or number (px). Side drawers size the width, top and bottom drawers the height. |
-| `modal?`           | `boolean`                              | `true`    | Render the backdrop.                                                                                           |
-| `withHeader?`      | `boolean`                              | `true`    | Show the header with title, custom header slot and close button.                                               |
-| `closeOnBackdrop?` | `boolean`                              | `true`    | Close when the backdrop is clicked.                                                                            |
-| `closeOnEscape?`   | `boolean`                              | `true`    | Close on Escape.                                                                                               |
-| `closable?`        | `boolean`                              | `true`    | Show the close button in the header.                                                                           |
-| `lockScroll?`      | `boolean`                              | `true`    | Lock page scroll while open.                                                                                   |
-| `trapFocus?`       | `boolean`                              | `true`    | Trap focus inside the drawer.                                                                                  |
-| `beforeClose?`     | `() => boolean \| Promise<boolean>`    | `—`       | Intercept closing; return false to keep it open.                                                               |
-| `zIndex?`          | `number \| string`                     | `—`       | Root z-index; defaults to the modal layer.                                                                     |
-| `inline?`          | `boolean`                              | `false`   | Render inline in the document flow for docs or previews.                                                       |
-| `subComponents?`   | `SubComponents`                        | `{}`      | Subcomponent configuration.                                                                                    |
+| Prop               | Type      | Default | Description |
+| ------------------ | --------- | ------- | ----------- |
+| `cancelText?`      | `string`  | `''`    | —           |
+| `confirmText?`     | `string`  | `''`    | —           |
+| `showConfirm?`     | `boolean` | `false` | —           |
+| `confirmDisabled?` | `boolean` | `false` | —           |
+| `cancelDisabled?`  | `boolean` | `false` | —           |
 
 ### Events
 
-| Event         | Payload           | Description                         |
-| ------------- | ----------------- | ----------------------------------- |
-| `update:open` | `[open: boolean]` | Requested open state change.        |
-| `open`        | `[]`              | Emitted when opening starts.        |
-| `opened`      | `[]`              | Emitted after the enter transition. |
-| `close`       | `[]`              | Emitted when the drawer closes.     |
-| `closed`      | `[]`              | Emitted after the leave transition. |
+| Event     | Payload | Description |
+| --------- | ------- | ----------- |
+| `cancel`  | `[]`    | —           |
+| `confirm` | `[]`    | —           |
 
 ### Exposed API
 
@@ -657,35 +710,33 @@ const closed = ref(false);
 
 ### Type definitions
 
-#### `DrawerSide`
-
-Drawer direction.
+#### `MobileDrawerMode`
 
 ```ts
-'left' | 'right' | 'top' | 'bottom';
+MobileMode;
 ```
 
-#### `DrawerSizePreset`
+#### `UseMobileDrawerOptions`
 
-Drawer size.
+Options for `useMobileDrawer`.
+
+| Field   | Type                                  | Default | Description                                                                          |
+| ------- | ------------------------------------- | ------- | ------------------------------------------------------------------------------------ |
+| `open?` | `() => boolean`                       | `—`     | Whether the panel is open.                                                           |
+| `mode?` | `() => MobileDrawerMode \| undefined` | `—`     | Panel mode; falls back to `componentsDefault.UPicker.props.mobileMode`, then `auto`. |
+
+### Functions
+
+#### `useMobileDrawer`
 
 ```ts
-'sm' | 'md' | 'lg';
+useMobileDrawer(options?: UseMobileDrawerOptions)
 ```
 
-#### `SubComponents`
+Resolve the mobile panel surface. The drawer defaults and global config live in `UDrawerMobile`.
 
-Internal component configuration.
+| Parameter  | Type                     | Default | Description |
+| ---------- | ------------------------ | ------- | ----------- |
+| `options?` | `UseMobileDrawerOptions` | `{}`    | —           |
 
-| Field    | Type              | Default | Description     |
-| -------- | ----------------- | ------- | --------------- |
-| `popup?` | `DrawerPopupPart` | `—`     | Internal popup. |
-
-#### `DrawerPopupPart`
-
-Internal popup configuration.
-
-| Field     | Type                        | Default | Description   |
-| --------- | --------------------------- | ------- | ------------- |
-| `props?`  | `Partial<PopupProps>`       | `—`     | Popup props.  |
-| `events?` | `EventHandlers<PopupEmits>` | `—`     | Popup events. |
+**Returns**：`void`
