@@ -16,7 +16,7 @@
 - 分类：浮层
 - 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-drawer](https://github.com/UiloOrg/kit-drawer)
-- 文档：[uilo.dev/zh-CN/components/drawer](https://uilo.dev/zh-CN/components/drawer)
+- 文档：[uiloorg.github.io/kit/zh-CN/components/drawer](https://uiloorg.github.io/kit/zh-CN/components/drawer)
 
 ## 安装
 

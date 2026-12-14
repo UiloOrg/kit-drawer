@@ -13,10 +13,10 @@ English | [简体中文](https://github.com/UiloOrg/kit-drawer/blob/main/README.
 
 Panel sliding from any edge with custom sizes, modal toggle, header control, guarded close and full open/close events; mobile action sheets are a bottom drawer with a clickable list.
 
-- Category：Overlay
-- Since：0.1.0
-- Repository：[UiloOrg/kit-drawer](https://github.com/UiloOrg/kit-drawer)
-- Documentation：[uilo.dev/components/drawer](https://uilo.dev/components/drawer)
+- Category: Overlay
+- Since: 0.1.0
+- Repository: [UiloOrg/kit-drawer](https://github.com/UiloOrg/kit-drawer)
+- Documentation: [uiloorg.github.io/kit/components/drawer](https://uiloorg.github.io/kit/components/drawer)
 
 ## Install
 
