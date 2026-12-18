@@ -90,6 +90,17 @@ describe('UDrawerMobile', () => {
     const exposed = wrapper.vm as unknown as { subComponents: { popup: unknown } };
     expect(exposed.subComponents.popup).toBeTruthy();
   });
+
+  it('暴露根元素并在移除后返回 null', () => {
+    const wrapper = mount(UDrawerMobile, {
+      ...options,
+      props: { open: true, title: '标题' },
+    });
+    const exposed = wrapper.vm as unknown as { root: HTMLElement | null };
+    expect(exposed.root).toBe(wrapper.find('.u-popup').element);
+    wrapper.unmount();
+    expect(exposed.root).toBeNull();
+  });
 });
 
 describe('useMobileDrawer 模式配置', () => {

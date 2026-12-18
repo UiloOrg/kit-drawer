@@ -4,7 +4,7 @@ import { h } from 'vue';
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
 
-import UDrawer from '../src/UDrawer.vue';
+import { UDrawer } from '../src';
 
 const options = { global: { stubs: { teleport: true } } };
 
@@ -89,6 +89,20 @@ describe('UDrawer', () => {
   it('关闭时不渲染', () => {
     const wrapper = mount(UDrawer, { ...options, props: { open: false, title: '标题' } });
     expect(wrapper.find('[role="dialog"]').exists()).toBe(false);
+  });
+
+  it('关闭按钮请求关闭，暴露根元素并在移除后回退为外部事件', async () => {
+    const wrapper = mount(UDrawer, { ...options, props: { open: true, title: '标题' } });
+    const exposed = wrapper.vm as unknown as {
+      root: HTMLElement | null;
+      requestClose: () => void;
+    };
+    expect(exposed.root).toBe(wrapper.find('.u-popup').element);
+    await wrapper.find('.u-drawer__close').trigger('click');
+    expect(wrapper.emitted('update:open')?.at(-1)).toEqual([false]);
+    wrapper.unmount();
+    expect(exposed.root).toBeNull();
+    expect(() => exposed.requestClose()).not.toThrow();
   });
 });
 
