@@ -12,7 +12,6 @@
 从四边滑出的面板，支持自定义尺寸、非模态、头部显隐、关闭拦截与完整开合事件；移动端动作面板可用底部抽屉加可点击列表实现。
 
 - 分类：浮层
-- 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-drawer](https://github.com/UiloOrg/kit-drawer)
 - 文档：[uiloorg.github.io/kit/zh-CN/components/drawer](https://uiloorg.github.io/kit/zh-CN/components/drawer)
 
